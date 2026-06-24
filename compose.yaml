@@ -1,0 +1,88 @@
+name: metal3-flatcar-demo
+
+services:
+  m3flatcar-node1:
+    image: ghcr.io/munenick/docker-vm-runner:latest
+    container_name: m3flatcar-node1
+    cgroup: host
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/kvm:/dev/kvm
+      - /dev/net/tun:/dev/net/tun
+      - /dev/vhost-net:/dev/vhost-net
+    volumes:
+      - m3flatcar-node1-data:/data
+    networks:
+      m3flatcar-management:
+        ipv4_address: 172.28.0.11
+        interface_name: eth0
+      m3flatcar-provisioning:
+        interface_name: eth1
+    environment:
+      GUEST_NAME: m3flatcar-node1
+      BOOT_FROM: blank
+      DISK_SIZE: 20G
+      MEMORY: "4096"
+      CPUS: "2"
+      BOOT_ORDER: network,hd
+      NETWORK_MODE: container
+      NETWORK_CONTAINER_INTERFACE: eth1
+      NETWORK_MAC: 02:9b:7d:00:00:01
+      NETWORK_BOOT: "1"
+      IPXE_ENABLE: "1"
+      REDFISH_ENABLE: "1"
+      REDFISH_USERNAME: admin
+      REDFISH_PASSWORD: redfishpass
+      REDFISH_PORT: "8443"
+      REDFISH_SYSTEM_ID: ""
+      NO_CONSOLE: "1"
+
+  m3flatcar-node2:
+    image: ghcr.io/munenick/docker-vm-runner:latest
+    container_name: m3flatcar-node2
+    cgroup: host
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/kvm:/dev/kvm
+      - /dev/net/tun:/dev/net/tun
+      - /dev/vhost-net:/dev/vhost-net
+    volumes:
+      - m3flatcar-node2-data:/data
+    networks:
+      m3flatcar-management:
+        ipv4_address: 172.28.0.12
+        interface_name: eth0
+      m3flatcar-provisioning:
+        interface_name: eth1
+    environment:
+      GUEST_NAME: m3flatcar-node2
+      BOOT_FROM: blank
+      DISK_SIZE: 20G
+      MEMORY: "4096"
+      CPUS: "2"
+      BOOT_ORDER: network,hd
+      NETWORK_MODE: container
+      NETWORK_CONTAINER_INTERFACE: eth1
+      NETWORK_MAC: 02:9b:7d:00:00:02
+      NETWORK_BOOT: "1"
+      IPXE_ENABLE: "1"
+      REDFISH_ENABLE: "1"
+      REDFISH_USERNAME: admin
+      REDFISH_PASSWORD: redfishpass
+      REDFISH_PORT: "8443"
+      REDFISH_SYSTEM_ID: ""
+      NO_CONSOLE: "1"
+
+networks:
+  m3flatcar-management:
+    name: m3flatcar-management
+    external: true
+  m3flatcar-provisioning:
+    name: m3flatcar-provisioning
+    external: true
+
+volumes:
+  m3flatcar-node1-data:
+  m3flatcar-node2-data:

@@ -1,0 +1,58 @@
+# Reference snippet only. The main runbook path uses the same resources inside
+# manifests/cluster-flatcar.yaml.
+---
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+kind: Metal3DataTemplate
+metadata:
+  name: flatcar-control-plane-data
+  namespace: default
+spec:
+  clusterName: flatcar-demo
+---
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+kind: Metal3DataTemplate
+metadata:
+  name: flatcar-worker-data
+  namespace: default
+spec:
+  clusterName: flatcar-demo
+---
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+kind: Metal3MachineTemplate
+metadata:
+  name: flatcar-control-plane
+  namespace: default
+spec:
+  template:
+    spec:
+      automatedCleaningMode: disabled
+      dataTemplate:
+        name: flatcar-control-plane-data
+      hostSelector:
+        matchLabels:
+          metal3-flatcar-demo/host-role: control-plane
+      image:
+        url: https://stable.release.flatcar-linux.net/amd64-usr/4593.2.3/flatcar_production_openstack_image.img
+        checksum: b6b88e9634c6f44b696f0ed5dc6f136d
+        checksumType: md5
+        diskFormat: qcow2
+---
+apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+kind: Metal3MachineTemplate
+metadata:
+  name: flatcar-worker
+  namespace: default
+spec:
+  template:
+    spec:
+      automatedCleaningMode: disabled
+      dataTemplate:
+        name: flatcar-worker-data
+      hostSelector:
+        matchLabels:
+          metal3-flatcar-demo/host-role: worker
+      image:
+        url: https://stable.release.flatcar-linux.net/amd64-usr/4593.2.3/flatcar_production_openstack_image.img
+        checksum: b6b88e9634c6f44b696f0ed5dc6f136d
+        checksumType: md5
+        diskFormat: qcow2

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Metal3 Flatcar demo logical network</title>
+  <desc id="desc">Logical network diagram showing management and provisioning segments, Docker bridge gateways, kind, Ironic, and two target VMs.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 24px Arial, sans-serif; fill: #111827; }
+      .seg-label { font: 700 17px Arial, sans-serif; }
+      .node-title { font: 700 15px Arial, sans-serif; fill: #111827; }
+      .node-text { font: 13px Arial, sans-serif; fill: #334155; }
+      .small { font: 12px Arial, sans-serif; fill: #475569; }
+      .mgmt { stroke: #0ea5e9; }
+      .prov { stroke: #22c55e; }
+      .connector { stroke: #334155; stroke-width: 2; fill: none; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.5; }
+      .group { fill: none; stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 8 6; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="620"/>
+  <text class="title" x="48" y="45">Logical network</text>
+
+  <line class="mgmt" x1="70" y1="165" x2="1130" y2="165" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="70" cy="165" r="5" fill="#0ea5e9"/>
+  <circle cx="1130" cy="165" r="5" fill="#0ea5e9"/>
+  <text class="seg-label" x="78" y="132" fill="#0369a1">m3flatcar-management</text>
+  <text class="small" x="78" y="151">172.28.0.0/24</text>
+
+  <line class="prov" x1="70" y1="405" x2="1130" y2="405" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="70" cy="405" r="5" fill="#22c55e"/>
+  <circle cx="1130" cy="405" r="5" fill="#22c55e"/>
+  <text class="seg-label" x="78" y="436" fill="#15803d">m3flatcar-provisioning</text>
+  <text class="small" x="78" y="455">172.29.0.0/24</text>
+
+  <line class="connector" x1="165" y1="165" x2="165" y2="405"/>
+  <rect class="box" x="85" y="252" width="160" height="70"/>
+  <text class="node-title" x="105" y="278">Docker bridge</text>
+  <text class="node-text" x="105" y="300">gw 172.28.0.1</text>
+  <text class="node-text" x="105" y="318">gw 172.29.0.1</text>
+
+  <line class="connector" x1="365" y1="165" x2="365" y2="405"/>
+  <rect class="box" x="285" y="252" width="160" height="70"/>
+  <text class="node-title" x="322" y="278">kind</text>
+  <text class="node-text" x="305" y="300">172.28.0.2</text>
+  <text class="node-text" x="305" y="318">172.29.0.2</text>
+
+  <line class="connector" x1="545" y1="405" x2="545" y2="455"/>
+  <rect class="box" x="465" y="455" width="160" height="78"/>
+  <text class="node-title" x="518" y="481">Ironic</text>
+  <text class="node-text" x="497" y="503">172.29.0.10</text>
+  <text class="node-text" x="497" y="521">API :6385</text>
+
+  <rect class="group" x="690" y="78" width="190" height="485"/>
+  <text class="small" x="715" y="101">m3flatcar-node1</text>
+  <line class="connector" x1="785" y1="148" x2="785" y2="165"/>
+  <rect class="box" x="715" y="92" width="140" height="56"/>
+  <text class="node-title" x="742" y="115">Redfish</text>
+  <text class="node-text" x="721" y="137">172.28.0.11:8443</text>
+  <line class="connector" x1="785" y1="405" x2="785" y2="455"/>
+  <rect class="box" x="710" y="455" width="150" height="78"/>
+  <text class="node-title" x="730" y="481">Flatcar node</text>
+  <text class="node-text" x="724" y="503">172.29.0.100</text>
+  <text class="node-text" x="724" y="521">API :6443</text>
+  <text class="small" x="709" y="550">PXE 02:9b:7d:00:00:01</text>
+
+  <rect class="group" x="920" y="78" width="190" height="485"/>
+  <text class="small" x="945" y="101">m3flatcar-node2</text>
+  <line class="connector" x1="1015" y1="148" x2="1015" y2="165"/>
+  <rect class="box" x="945" y="92" width="140" height="56"/>
+  <text class="node-title" x="972" y="115">Redfish</text>
+  <text class="node-text" x="951" y="137">172.28.0.12:8443</text>
+  <line class="connector" x1="1015" y1="405" x2="1015" y2="455"/>
+  <rect class="box" x="940" y="455" width="150" height="78"/>
+  <text class="node-title" x="960" y="481">Flatcar node</text>
+  <text class="node-text" x="956" y="503">172.29.0.101</text>
+  <text class="node-text" x="957" y="521">worker</text>
+  <text class="small" x="939" y="550">PXE 02:9b:7d:00:00:02</text>
+</svg>
